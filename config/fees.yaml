@@ -1,0 +1,38 @@
+# margin-shield fee schedules — versioned. Bump `version` on any change.
+version: "2026-12-08-v1"
+currency: USD
+
+# Volumetric (dimensional) weight divisor, cm^3 per kg.
+volumetric_divisor_cm3_per_kg:
+  air: 6000
+  ocean: 5000
+  default: 6000
+
+# Customs duty rate by HS code (fraction of goods value, ex-freight).
+tariffs_by_hs_code:
+  "8517": 0.00    # phones / comms equipment
+  "8471": 0.00    # computers
+  "9504": 0.05    # video game consoles / accessories
+  "6109": 0.165   # t-shirts, cotton
+  "6403": 0.10    # footwear, leather uppers
+  "9004": 0.025   # sunglasses
+  "3926": 0.065   # other plastic articles
+  "default": 0.05
+
+# Insurance as a fraction of (goods value + freight).
+insurance_rate: 0.005
+
+# Freight rate cards (USD per chargeable kg) — illustrative.
+freight_rate_per_kg_usd:
+  air:
+    standard: 4.50
+    express: 7.80
+  ocean:
+    standard: 0.85
+    express: 1.60
+
+# Marketplace fulfilment fee per unit, by tier.
+fulfillment_fee_usd_per_unit:
+  small: 3.20
+  standard: 5.45
+  oversize: 12.90
